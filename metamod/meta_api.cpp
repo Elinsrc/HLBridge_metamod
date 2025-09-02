@@ -1,6 +1,27 @@
 #include <extdll.h>
 #include <meta_api.h>
 
+#define AUTOR "Elinsrc"
+#define URL "https://github.com/Elinsrc/HLBridge_metamod"
+#define PLUGIN_NAME "HLBridge"
+#define PLUGIN_SHORT_NAME "[HLBRIDGE]"
+#ifdef GIT_BRANCH
+#define PLUGIN_BRANCH GIT_BRANCH
+#else
+#define PLUGIN_BRANCH "unknown"
+#endif
+#ifdef GIT_COMMIT
+#define PLUGIN_COMMIT GIT_COMMIT
+#else
+#define PLUGIN_COMMIT "notset"
+#endif
+
+#ifdef GIT_COMMITS_COUNT
+#define PLUGIN_BUILD_NUMBER GIT_COMMITS_COUNT
+#else
+#define PLUGIN_BUILD_NUMBER "notset"
+#endif
+
 meta_globals_t *gpMetaGlobals;
 gamedll_funcs_t *gpGamedllFuncs;
 mutil_funcs_t *gpMetaUtilFuncs;
@@ -13,15 +34,15 @@ cvar_t connectionless_args  = { "connectionless_args", "", FCVAR_SERVER|FCVAR_PR
 
 plugin_info_t Plugin_info =
 {
-	META_INTERFACE_VERSION,			// ifvers
-	"HLBridge",						// name
-	"0.1",							// version
-	__DATE__,						// date
-	"Elinsrc",						// author
-	"http://",						// url
-	"HLBRIDGE",						// logtag
-	PT_ANYTIME,						// (when) loadable
-	PT_ANYTIME,						// (when) unloadable
+	META_INTERFACE_VERSION,
+	PLUGIN_NAME,
+	PLUGIN_BUILD_NUMBER,
+	__DATE__,
+	AUTOR,
+	URL,
+	PLUGIN_SHORT_NAME,
+	PT_ANYTIME,
+	PT_ANYTIME,
 };
 
 C_DLLEXPORT int Meta_Query(char *interfaceVersion, plugin_info_t **plinfo, mutil_funcs_t *pMetaUtilFuncs)
@@ -53,15 +74,36 @@ C_DLLEXPORT int Meta_Attach(PLUG_LOADTIME now, META_FUNCTIONS *pFunctionTable, m
 
 	gmsgSayText = REG_USER_MSG( "SayText", -1 );
 
-	g_engfuncs.pfnServerPrint("\n");
-	g_engfuncs.pfnServerPrint("============ HLBridge ============\n");
-	g_engfuncs.pfnServerPrint(" Status: Loaded!\n");
-	g_engfuncs.pfnServerPrint(" Build: ");
-	g_engfuncs.pfnServerPrint(__DATE__);
-	g_engfuncs.pfnServerPrint(" ");
-	g_engfuncs.pfnServerPrint(__TIME__);
-	g_engfuncs.pfnServerPrint("\n");
-	g_engfuncs.pfnServerPrint("==================================\n\n");
+	SERVER_PRINT("\n");
+	SERVER_PRINT("\n");
+	SERVER_PRINT("============ ");
+	SERVER_PRINT(PLUGIN_NAME);
+	SERVER_PRINT(" ============\n");
+	SERVER_PRINT("\n");
+	SERVER_PRINT(" Status: Loaded!\n");
+	SERVER_PRINT("\n");
+	SERVER_PRINT(" Autor: ");
+	SERVER_PRINT(AUTOR);
+	SERVER_PRINT("\n");
+	SERVER_PRINT(" URL: ");
+	SERVER_PRINT(URL);
+	SERVER_PRINT("\n");
+	SERVER_PRINT(" Build: ");
+	SERVER_PRINT(__DATE__);
+	SERVER_PRINT(" ");
+	SERVER_PRINT(__TIME__);
+	SERVER_PRINT("\n");
+	SERVER_PRINT(" Branch: ");
+	SERVER_PRINT(PLUGIN_BRANCH);
+	SERVER_PRINT("\n");
+	SERVER_PRINT(" Commit: ");
+	SERVER_PRINT(PLUGIN_COMMIT);
+	SERVER_PRINT("\n");
+	SERVER_PRINT(" Build number: ");
+	SERVER_PRINT(PLUGIN_BUILD_NUMBER);
+	SERVER_PRINT("\n");
+	SERVER_PRINT("\n");
+	SERVER_PRINT("\n");
 
 	memcpy(pFunctionTable, &gMetaFunctionTable, sizeof(META_FUNCTIONS));
 
@@ -70,10 +112,15 @@ C_DLLEXPORT int Meta_Attach(PLUG_LOADTIME now, META_FUNCTIONS *pFunctionTable, m
 
 C_DLLEXPORT int Meta_Detach(PLUG_LOADTIME now, PL_UNLOAD_REASON reason)
 {
-	g_engfuncs.pfnServerPrint("\n");
-	g_engfuncs.pfnServerPrint("============ HLBridge ============\n");
-	g_engfuncs.pfnServerPrint(" Status: Unloaded!\n");
-	g_engfuncs.pfnServerPrint("==================================\n\n");
+	SERVER_PRINT("\n");
+	SERVER_PRINT("\n");
+	SERVER_PRINT("============ ");
+	SERVER_PRINT(PLUGIN_NAME);
+	SERVER_PRINT(" ============\n");
+	SERVER_PRINT("\n");
+	SERVER_PRINT(" Status: Unloaded!\n");
+	SERVER_PRINT("\n");
+	SERVER_PRINT("\n");
 
 	return TRUE;
 }
